@@ -2,3 +2,5 @@ hidetopbar.zip
 *.po~
 *.mo
 locale/hidetopbar.pot-stamp
+result
+result-*
