@@ -19,6 +19,7 @@
 
 import Gtk from 'gi://Gtk';
 import Adw from 'gi://Adw';
+import Gio from 'gi://Gio';
 
 import {
     ExtensionPreferences,
@@ -180,6 +181,7 @@ export default class HideTopBarPreferences extends ExtensionPreferences {
 
         ['enable-intellihide',
          'enable-active-window',
+         'hide-on-idle-desktop',
          ].forEach(function (s) {
              let settings_onoff = builder.get_object(
                  "row_" + s.replace(/-/g, "_")
@@ -192,6 +194,33 @@ export default class HideTopBarPreferences extends ExtensionPreferences {
                  settings_onoff.set_active(settings.get_boolean(b));
              });
          });
+
+        ['idle-desktop-delay',
+         ].forEach(function (s) {
+             let settings_spin = builder.get_object(
+                 "row_" + s.replace(/-/g, "_")
+             );
+             settings_spin.set_value(settings.get_double(s));
+             settings_spin.connect('changed', function (w) {
+                 settings.set_double(s, w.get_value());
+             });
+             settings.connect('changed::' + s, function (k,b) {
+                 settings_spin.set_value(settings.get_double(b));
+             });
+         });
+
+        settings.bind('hide-on-idle-desktop',
+                      builder.get_object('row_enable_intellihide'),
+                      'sensitive',
+                      Gio.SettingsBindFlags.GET | Gio.SettingsBindFlags.INVERT_BOOLEAN);
+        settings.bind('hide-on-idle-desktop',
+                      builder.get_object('row_enable_active_window'),
+                      'sensitive',
+                      Gio.SettingsBindFlags.GET | Gio.SettingsBindFlags.INVERT_BOOLEAN);
+        settings.bind('hide-on-idle-desktop',
+                      builder.get_object('row_idle_desktop_delay'),
+                      'sensitive',
+                      Gio.SettingsBindFlags.GET);
 
         for (const page of ["sensitivity", "animation", "shortcuts", "intellihide"]) {
             window.add(builder.get_object(page));

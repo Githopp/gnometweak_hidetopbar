@@ -223,5 +223,33 @@
         </child>
       </object>
     </child>
+
+    <child>
+      <object class="AdwPreferencesGroup" id="idle_desktop_group">
+        <property name="title" translatable="yes">Idle desktop</property>
+
+        <child>
+          <object class="AdwSwitchRow" id="row_hide_on_idle_desktop">
+            <property name="title" translatable="yes">Only hide panel on the idle desktop</property>
+            <property name="subtitle" translatable="yes">The panel stays in place as without this extension and slides out only when no window has focus and there is no input. The other hiding options do not apply.</property>
+          </object>
+        </child>
+
+        <child>
+          <object class="AdwSpinRow" id="row_idle_desktop_delay">
+            <property name="title" translatable="yes">Seconds without input before the panel hides:</property>
+            <property name="digits">1</property>
+            <property name="adjustment">
+              <object class="GtkAdjustment">
+                <property name="lower">0.5</property>
+                <property name="upper">60</property>
+                <property name="step-increment">0.5</property>
+                <property name="page-increment">1.0</property>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
   </object>
 </interface>

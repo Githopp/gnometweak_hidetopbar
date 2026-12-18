@@ -19,13 +19,15 @@
 
 
 import * as PanelVisibilityManager from './panelVisibilityManager.js';
+import * as DesktopIdle from './desktopIdle.js';
 import * as Convenience from './convenience.js';
 const DEBUG = Convenience.DEBUG;
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 let mSettings = null;
-let mPVManager = null;
+let mManager = null;
+let mModeChangedId = 0;
 
 export default class HideTopBarExtension extends Extension {
     constructor(metadata) {
@@ -36,16 +38,34 @@ export default class HideTopBarExtension extends Extension {
     enable() {
         DEBUG("enable()");
         mSettings = this.getSettings();
-        mPVManager = new PanelVisibilityManager.PanelVisibilityManager(
-            mSettings,
+        this._createManager();
+        mModeChangedId = mSettings.connect(
+            'changed::hide-on-idle-desktop',
+            () => {
+                mManager.destroy();
+                this._createManager();
+            }
         );
+    }
+
+    // The idle-desktop mode keeps the stock GNOME panel, so it replaces
+    // PanelVisibilityManager instead of running next to it.
+    _createManager() {
+        if (mSettings.get_boolean('hide-on-idle-desktop'))
+            mManager = new DesktopIdle.DesktopIdleManager(mSettings);
+        else
+            mManager = new PanelVisibilityManager.PanelVisibilityManager(
+                mSettings,
+            );
     }
 
     disable() {
         DEBUG("disable()");
-        mPVManager.destroy();
+        mSettings.disconnect(mModeChangedId);
+        mModeChangedId = 0;
+        mManager.destroy();
 
-        mPVManager = null;
+        mManager = null;
         mSettings = null;
     }
 }

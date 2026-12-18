@@ -5,6 +5,8 @@ This GNOME extension helps to hide GNOME's top bar when it gets into your way.
 
 In the extension's preferences, different behaviors can be specified: unhiding on mouse-over or on pressing a keyboard shortcut, or when no window requires the space.
 
+The "idle desktop" mode keeps the bar visible while you work and hides it only when you rest on the empty desktop: no window has focus and there has been no keyboard or mouse input for a few seconds (2 by default), so the wallpaper is free. Any input brings the bar back. It is enabled on the Intellihide page of the preferences.
+
 ![clip](./preview.gif)
 
 Installation from extensions.gnome.org

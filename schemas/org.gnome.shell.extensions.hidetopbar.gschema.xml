@@ -115,5 +115,25 @@
         When enabled, the panel will be visible in overview.
       </description>
     </key>
+    <key name="hide-on-idle-desktop" type="b">
+      <default>false</default>
+      <summary>Hide panel only on the idle desktop</summary>
+      <description>
+        When enabled, the panel keeps its normal place and windows stay below
+        it, as without this extension. It only slides out when no window has
+        focus and there was no keyboard or mouse input for idle-desktop-delay
+        seconds. Any input brings it back. The other hiding options are not
+        used while this is enabled.
+      </description>
+    </key>
+    <key name="idle-desktop-delay" type="d">
+      <default>2.0</default>
+      <range min="0.5" max="60.0"/>
+      <summary>Idle time before the panel hides on the desktop</summary>
+      <description>
+        Seconds without keyboard or mouse input after which the panel hides
+        on the desktop, when hide-on-idle-desktop is enabled.
+      </description>
+    </key>
   </schema>
 </schemalist>
